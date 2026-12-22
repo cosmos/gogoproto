@@ -131,10 +131,13 @@ func UnmarshalAny(any *Any, pb proto.Message) error {
 func Is(any *Any, pb proto.Message) bool {
 	// The following is equivalent to AnyMessageName(any) == proto.MessageName(pb),
 	// but it avoids scanning TypeUrl for the slash.
-	if any == nil {
+	if any == nil || pb == nil {
 		return false
 	}
 	name := proto.MessageName(pb)
+	if name == "" {
+		return false
+	}
 	prefix := len(any.TypeUrl) - len(name)
 	return prefix >= 1 && any.TypeUrl[prefix-1] == '/' && any.TypeUrl[prefix:] == name
 }
